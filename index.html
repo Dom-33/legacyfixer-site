@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LegacyFixer scans Python dependencies for security vulnerabilities. Review findings first, with optional validated fix pull requests controlled per repository.">
+  <meta name="description" content="Automated Python dependency maintenance for GitHub: detect vulnerabilities, enable validated fix pull requests per repository, and retain human control.">
   <link rel="canonical" href="https://legacyfixer.ai/">
-  <title>LegacyFixer — Python dependency security without PR noise</title>
+  <title>LegacyFixer — Automated Python Dependency Maintenance Agent</title>
   <link rel="icon" type="image/png" href="legacyfixer-logo.png">
   <link rel="stylesheet" href="style.css?v=pricing-v1-20260818">
   <link rel="stylesheet" href="landing.css?v=20261023-video">
@@ -46,10 +46,9 @@
       <div class="home-hero-grid">
         <div class="home-hero-copy">
           <p class="home-kicker"><svg class="home-icon" aria-hidden="true"><use href="#lf-icon-shield"/></svg> Built for maintainers</p>
-          <h1 id="landing-title">Automated Python dependency security, <span>without PR noise.</span></h1>
+          <h1 id="landing-title">Automated Python dependency maintenance, <span>under your control.</span></h1>
           <p class="subtitle">
-            LegacyFixer scans selected Python repositories, records dependency-security results,
-            and creates review-ready pull requests only when repository settings explicitly allow it.
+            LegacyFixer is a maintenance agent for GitHub repositories. It detects vulnerable Python dependencies and, when authorized, prepares validated updates for supported pinned requirements through review-ready pull requests. No automatic merges.
           </p>
           <div class="hero-actions">
             <a class="install-button home-primary-cta" href="https://app.legacyfixer.ai/app">Start free trial <svg class="home-icon" aria-hidden="true"><use href="#lf-icon-arrow"/></svg></a>
@@ -60,22 +59,22 @@
             <li><svg class="home-icon" aria-hidden="true"><use href="#lf-icon-check"/></svg> No credit card required</li>
           </ul>
         </div>
-        <aside class="home-hero-preview" aria-label="Read-only historical scan summary">
+        <aside class="home-hero-preview" aria-label="Read-only historical remediation summary">
           <div class="home-preview-heading">
             <span class="home-preview-tag">Historical example · read-only</span>
             <span class="home-preview-success"><svg class="home-icon" aria-hidden="true"><use href="#lf-icon-check"/></svg> Success</span>
           </div>
-          <h2>Recorded scan result</h2>
-          <p>Run #88 <span aria-hidden="true">·</span> June 10, 2026 <span aria-hidden="true">·</span> Passive scan</p>
+          <h2>Recorded remediation result</h2>
+          <p>Run #223 <span aria-hidden="true">·</span> October 25, 2026 <span aria-hidden="true">·</span> Jinja2</p>
           <div class="home-preview-metrics">
-            <div><strong>23</strong><span>Reported vulnerabilities</span></div>
-            <div><strong>1</strong><span>Affected package</span></div>
-            <div><strong>0</strong><span>Pull requests opened</span></div>
-            <div><strong>NO_ACTION</strong><span>Recorded outcome</span></div>
+            <div><strong>3.1.4</strong><span>Previous Jinja2 version</span></div>
+            <div><strong>3.1.6</strong><span>Proposed Jinja2 version</span></div>
+            <div><strong>1</strong><span>Pull request opened</span></div>
+            <div><strong>PR_CREATED</strong><span>Recorded outcome</span></div>
           </div>
           <div class="home-preview-footnote">
             <svg class="home-icon" aria-hidden="true"><use href="#lf-icon-shield"/></svg>
-            <span>Findings recorded. No repository changes in passive mode.</span>
+            <span>Validated dependency update proposed. Human review before merge.</span>
           </div>
         </aside>
       </div>
@@ -90,7 +89,7 @@
       <article class="trust-card">
         <div class="home-icon-tile tile-violet"><svg class="home-icon" aria-hidden="true"><use href="#lf-icon-branch"/></svg></div>
         <h2>Review-ready PRs</h2>
-        <p>When enabled, fixes are proposed through isolated branches and pull requests for human review.</p>
+        <p>When enabled, supported dependency updates are prepared in an isolated executor and proposed through pull requests for human review.</p>
       </article>
       <article class="trust-card">
         <div class="home-icon-tile tile-blue"><svg class="home-icon" aria-hidden="true"><use href="#lf-icon-settings"/></svg></div>
@@ -101,16 +100,16 @@
 
     <section class="home-video" aria-labelledby="launch-video-title">
       <div class="home-video-copy">
-        <p class="home-section-label">Launch video</p>
+        <p class="home-section-label">Product demo</p>
         <h2 id="launch-video-title">See LegacyFixer in action</h2>
-        <p>Watch the LegacyFixer launch video for a quick introduction to the project.</p>
+        <p>See real vulnerability findings, an automated Jinja2 fix pull request, repository-level controls and a dependency-resolution failure.</p>
         <p class="home-video-privacy" id="launch-video-privacy">The YouTube player loads only after you press Play. YouTube's privacy policy applies once loaded.</p>
-        <a class="home-video-external" href="https://youtu.be/cLe7gQsZi9w" target="_blank" rel="noopener noreferrer">Watch directly on YouTube <span aria-hidden="true">↗</span></a>
+        <a class="home-video-external" href="https://youtu.be/2Bvm0zZvDs4" target="_blank" rel="noopener noreferrer">Watch directly on YouTube <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="home-video-player" data-video-id="cLe7gQsZi9w">
-        <button class="home-video-play" type="button" aria-describedby="launch-video-privacy" aria-label="Play LegacyFixer launch video">
+      <div class="home-video-player" data-video-id="2Bvm0zZvDs4">
+        <button class="home-video-play" type="button" aria-describedby="launch-video-privacy" aria-label="Play LegacyFixer product demo">
           <span class="home-video-play-symbol" aria-hidden="true">▶</span>
-          <span class="home-video-play-label">Play launch video</span>
+          <span class="home-video-play-label">Play product demo</span>
           <span class="home-video-play-source">YouTube</span>
         </button>
       </div>
@@ -152,7 +151,7 @@
     <section class="home-coverage" aria-labelledby="coverage-title">
       <p class="home-section-label">Current validated coverage</p>
       <h2 id="coverage-title">Works with <span>real Python projects</span></h2>
-      <p class="home-section-summary">Tested across common dependency layouts and real-world behavioral cases.</p>
+      <p class="home-section-summary">Tested across common dependency layouts and real-world behavioral cases. Remediation is limited to supported pinned requirements; additional layouts are supported for passive detection.</p>
       <div class="home-coverage-row">
         <h3>Dependency layouts</h3>
         <ul class="home-coverage-tags">
@@ -217,7 +216,7 @@
           <a href="/support">Support</a>
         </nav>
       </div>
-      <p>© 2026 LegacyFixer · Python dependency security with conservative defaults.</p>
+      <p>© 2026 LegacyFixer · Automated Python dependency maintenance with conservative defaults.</p>
     </footer>
   </main>
 </body>
