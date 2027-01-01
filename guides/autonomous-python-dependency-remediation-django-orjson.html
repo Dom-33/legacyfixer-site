@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script defer src="../analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://legacyfixer.ai/guides/autonomous-python-dependency-remediation-django-orjson">
+<title>Autonomous Python Dependency Remediation: Django and orjson | LegacyFixer</title>
+<meta name="description" content="Two live LegacyFixer tests: Django 5.2.19 generated a fix PR for seven advisories; orjson 3.13.0 kept four findings visible without proposing an incomplete patch.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"When Should an Autonomous Python Dependency Agent Open a Fix PR? Django and orjson","description":"Two live LegacyFixer tests: Django 5.2.19 generated a fix PR for seven advisories; orjson 3.13.0 kept four findings visible without proposing an incomplete patch.","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":{"@type":"WebPage","@id":"https://legacyfixer.ai/guides/autonomous-python-dependency-remediation-django-orjson"},"author":{"@type":"Organization","name":"LegacyFixer","url":"https://legacyfixer.ai"},"publisher":{"@type":"Organization","name":"LegacyFixer","url":"https://legacyfixer.ai","logo":{"@type":"ImageObject","url":"https://legacyfixer.ai/legacyfixer-logo.png"}}}</script>
+<link rel="icon" type="image/png" href="../legacyfixer-logo.png">
+<link rel="stylesheet" href="../style.css?v=guides-v2-20260827">
+</head>
+<body>
+<main class="page legal-page">
+<section class="legal-header">
+<div class="brand-lockup"><img class="brand-logo" src="../legacyfixer-logo.png" alt="LegacyFixer logo" width="54" height="54"><p class="eyebrow">Legacy<span>Fixer</span></p></div>
+<h1>When Should an Autonomous Python Dependency Agent Open a Fix PR? Django and orjson</h1>
+<p class="subtitle">Two live production tests on January 1, 2027: one dependency update proposed for review, one deliberate decision to leave the repository unchanged.</p>
+</section>
+<article class="legal-card guide-article">
+<p>An autonomous maintenance agent should do more than detect vulnerabilities. It must also decide whether the available remediation evidence supports a change. Opening a pull request whenever a vulnerability is found can produce incomplete fixes, unnecessary review work, or an unwarranted impression of safety.</p>
+<p>We tested both outcomes in separate controlled GitHub repositories with LegacyFixer. Optional fix PRs were enabled for each repository. A push to the default branch triggered the queued scan workflow in both cases; neither test required pressing Run scan. The agent does not automatically merge pull requests.</p>
+<h2>Two production outcomes</h2>
+<table><thead><tr><th>Observed field</th><th>Django</th><th>orjson (retest)</th></tr></thead><tbody>
+<tr><td>Scan ID</td><td><code>#272</code></td><td><code>#275</code></td></tr>
+<tr><td>Pinned version</td><td><code>5.2.19</code></td><td><code>3.13.0</code></td></tr>
+<tr><td>Distinct advisory records</td><td>7</td><td>4</td></tr>
+<tr><td>Scan runtime</td><td>24 seconds</td><td>13 seconds</td></tr>
+<tr><td>Status</td><td><code>success</code></td><td><code>success</code></td></tr>
+<tr><td>Result</td><td><code>PR_CREATED</code></td><td><code>NO_ACTION</code></td></tr>
+<tr><td>Repository action</td><td>One fix PR proposing <code>5.2.20</code></td><td>No fix PR; original pin retained</td></tr>
+</tbody></table>
+<p>Both runtimes measure the recorded scan execution, not the delay between the GitHub push and the start of processing. They are observations of these particular test repositories, not a performance guarantee.</p>
+<h2>Case 1: Django 5.2.19 — a supported update</h2>
+<p>The first repository contained a single pinned Python requirement:</p>
+<pre><code class="language-text">Django==5.2.19
+</code></pre>
+<p>The isolated dependency audit reported seven distinct vulnerabilities in Django. The <a href="https://www.djangoproject.com/weblog/2026/dec/02/security-releases/">official Django security announcement of December 2, 2026</a> and the <a href="https://docs.djangoproject.com/en/5.2/releases/5.2.20/">5.2.20 release notes</a> identify the same seven CVEs as addressed by the security release.</p>
+<table><thead><tr><th>Advisory reported</th><th>Broad issue category</th></tr></thead><tbody>
+<tr><td><code>CVE-2026-124827</code></td><td>Unintended server-side file writes</td></tr>
+<tr><td><code>CVE-2026-132092</code></td><td>SQL injection</td></tr>
+<tr><td><code>CVE-2026-115868</code></td><td>Cross-site scripting</td></tr>
+<tr><td><code>CVE-2026-125673</code></td><td>Cache poisoning</td></tr>
+<tr><td><code>CVE-2026-119642</code></td><td>Admin information disclosure</td></tr>
+<tr><td><code>CVE-2026-127929</code></td><td>Admin information disclosure</td></tr>
+<tr><td><code>CVE-2026-132809</code></td><td>Memory safety in geometry processing</td></tr>
+</tbody></table>
+<p>For all seven records, the audit listed <code>5.2.20</code>, <code>6.0.11</code> and <code>6.1.4</code> as fix versions. In this repository, the generated PR proposed the patch-level update within the installed 5.2 series:</p>
+<pre><code class="language-diff">-Django==5.2.19
++Django==5.2.20
+</code></pre>
+<p>Scan #272 completed at 15:01:45 UTC with <code>success / PR_CREATED</code>. The bot opened PR #1 with a single commit, a dependency change summary and the seven pre-update findings. At verification the PR remained open. No automatic merge occurred.</p>
+<p>The proposal corresponds to the upstream security release, but an open pull request is not a deployed fix. GitHub showed no project checks on this test PR. A maintainer still needs to review the diff, run applicable tests and CI, re-audit the resolved dependencies and follow any relevant upstream upgrade instructions before deployment. This specific version change is a historical test result, not a recommendation to use that version regardless of subsequent releases.</p>
+<h2>Case 2: orjson 3.13.0 — no complete patch</h2>
+<p>The second repository pinned a JSON serialization and parsing library:</p>
+<pre><code class="language-text">orjson==3.13.0
+</code></pre>
+<p>Its audit output contained eight entries but only four distinct package/version/advisory combinations. The repeated entries did not establish eight separate vulnerabilities. The following PyPA advisory records and their CVE aliases can be independently checked in OSV:</p>
+<table><thead><tr><th>Advisory reported</th><th>CVE alias</th><th>Broad issue category</th></tr></thead><tbody>
+<tr><td><a href="https://osv.dev/vulnerability/PYSEC-2026-4403">PYSEC-2026-4403</a></td><td><code>CVE-2026-111182</code></td><td>Incorrect key handling</td></tr>
+<tr><td><a href="https://osv.dev/vulnerability/PYSEC-2026-4404">PYSEC-2026-4404</a></td><td><code>CVE-2026-111186</code></td><td>Serializer memory corruption</td></tr>
+<tr><td><a href="https://osv.dev/vulnerability/PYSEC-2026-4405">PYSEC-2026-4405</a></td><td><code>CVE-2026-111189</code></td><td>Use of freed memory</td></tr>
+<tr><td><a href="https://osv.dev/vulnerability/PYSEC-2026-4406">PYSEC-2026-4406</a></td><td><code>CVE-2026-120506</code></td><td>Serializer memory corruption</td></tr>
+</tbody></table>
+<p>The recorded audit did not list a released fix version for these findings, and the fix executor produced no complete remediation. A fix in an upstream source commit does not necessarily mean a fixed package version is available to install. Conversely, an empty fix-version field does not prove that no upstream fix exists.</p>
+<p>In the first run (#273), the engine correctly withheld a PR, but LegacyFixer incorrectly classified the outcome as <code>FIX_FAILED</code> with an unknown reason. We corrected the outcome classification, without changing the remediation algorithm: an explicitly recognized no-complete-patch outcome with a successfully completed engine and qualifying audit evidence is now recorded as a deliberate no-action result. Genuine or ambiguous failures remain errors rather than being silently reclassified.</p>
+<p>After deploying this correction, a new push triggered scan #275. It completed at 17:15:37 UTC with:</p>
+<pre><code class="language-text">Status: success
+Result: NO_ACTION
+Detail: no_complete_patch
+</code></pre>
+<p>All four distinct advisory records remained visible. No fix PR was created and the original requirement remained unchanged. The worker execution also completed successfully. The report explicitly states that a complete remediation was not produced and that vulnerabilities may remain.</p>
+<h2>What successful autonomy means here</h2>
+<ul>
+<li><strong>When the evidence supports an update:</strong> propose a concrete dependency change for human review, as in the Django test.</li>
+<li><strong>When a complete patch cannot be produced:</strong> report the known findings without presenting an incomplete change as remediation, as in the orjson retest.</li>
+<li><strong>When execution fails or the evidence is ambiguous:</strong> preserve a failure outcome; do not turn an error into a successful no-action result.</li>
+</ul>
+<p><strong>A successful scan is not a security clearance.</strong> In the orjson test, success describes completion of the workflow and the recorded remediation decision, not an absence of vulnerabilities. The distinction between detection, a proposed fix, and a verified deployed fix must be maintained.</p>
+<h2>How to apply this in your repository</h2>
+<ol>
+<li>Connect a GitHub repository with supported pinned Python requirements. Enable optional fix PRs only where you want the agent to propose changes.</li>
+<li>Review the scan findings and the reported fix-version evidence. Check the current advisories and published release information independently.</li>
+<li>If a PR is proposed, review the dependency diff, run project-specific CI and compatibility tests, and re-audit before approving and deploying the update.</li>
+<li>If no complete patch is available to the executor, keep the findings open. Evaluate exposure in the application, consider appropriate mitigations or a supported alternative, monitor upstream updates, and repeat the audit.</li>
+</ol>
+<p>These tests establish observed behavior for two controlled pinned requirements. They are not a demonstration of comprehensive dependency-graph coverage, exploitability analysis, application compatibility, or proof that all vulnerabilities are resolved. No exploit payload was executed.</p>
+<h2>Sources and verification</h2>
+<ul>
+<li><a href="https://www.djangoproject.com/weblog/2026/dec/02/security-releases/">Django security release announcement — December 2, 2026</a></li>
+<li><a href="https://docs.djangoproject.com/en/5.2/releases/5.2.20/">Django 5.2.20 release notes</a></li>
+<li><a href="https://osv.dev/vulnerability/PYSEC-2026-4403">PyPA/OSV — PYSEC-2026-4403</a></li>
+<li><a href="https://osv.dev/vulnerability/PYSEC-2026-4404">PyPA/OSV — PYSEC-2026-4404</a></li>
+<li><a href="https://osv.dev/vulnerability/PYSEC-2026-4405">PyPA/OSV — PYSEC-2026-4405</a></li>
+<li><a href="https://osv.dev/vulnerability/PYSEC-2026-4406">PyPA/OSV — PYSEC-2026-4406</a></li>
+<li><a href="https://pypi.org/project/orjson/">orjson package releases on PyPI</a></li>
+</ul>
+<p><em>Verification date: January 1, 2027. Scan IDs refer to recorded LegacyFixer production results from private test repositories. Recheck upstream records before making production changes.</em></p>
+</article>
+<p class="legal-back"><a href="/guides">Back to Guides</a></p>
+<p class="legal-back"><a href="/">Back to LegacyFixer</a></p>
+</main>
+</body>
+</html>
